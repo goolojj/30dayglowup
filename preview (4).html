@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The 10/10 Blueprint | Looksmaxing Protocol</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* --- RESET & BASE STYLES --- */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+        :root {
+
+            --bg-color: #050505;
+
+            --accent-gold: #D4AF37;
+
+            --text-color: #ffffff;
+
+            --card-bg: rgba(255, 255, 255, 0.03);
+
+            --glass-border: rgba(212, 175, 55, 0.15);
+
+        }
+
+        body {
+
+            background-color: var(--bg-color);
+
+            color: var(--text-color);
+
+            font-family: 'Montserrat', sans-serif;
+
+            overflow-x: hidden;
+
+            line-height: 1.6;
+
+        }
+
+        /* --- BACKGROUND FX --- */
+
+        .ambient-light {
+
+            position: fixed;
+
+            top: -20%;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 800px;
+
+            height: 800px;
+
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+
+            z-index: -1;
+
+            pointer-events: none;
+
+        }
+
+        /* --- TYPOGRAPHY --- */
+
+        h1, h2, h3 {
+
+            text-transform: uppercase;
+
+            letter-spacing: -1px;
+
+        }
+
+        .gold-text {
+
+            color: var(--accent-gold);
+
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+
+        }
+
+        /* --- HERO SECTION --- */
+
+        .hero {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 2rem;
+
+            text-align: center;
+
+            position: relative;
+
+        }
+
+        .hero-content {
+
+            max-width: 800px;
+
+            z-index: 2;
+
+            animation: fadeInUp 1s ease-out;
+
+        }
+
+        /* 3D BOOK COVER CSS ONLY */
+
+        .book-wrapper {
+
+            perspective: 1000px;
+
+            margin-bottom: 3rem;
+
+            display: flex;
+
+            justify-content: center;
+
+        }
+
+        .book {
+
+            width: 220px;
+
+            height: 320px;
+
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+
+            border: 2px solid var(--accent-gold);
+
+            border-radius: 4px;
+
+            position: relative;
+
+            transform-style: preserve-3d;
+
+            transform: rotateY(-25deg) rotateX(10deg);
+
+            box-shadow: 
+
+                -15px 15px 30px rgba(0,0,0,0.8),
+
+                0 0 20px rgba(212, 175, 55, 0.2);
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            animation: float 6s ease-in-out infinite;
+
+            transition: transform 0.3s ease;
+
+        }
+
+        .book::before {
+
+            content: '';
+
+            position: absolute;
+
+            left: 0;
+
+            top: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, transparent 10%, transparent 90%, rgba(0,0,0,0.5) 100%);
+
+            z-index: 2;
+
+        }
+
+        /* Spine effect */
+
+        .book::after {
+
+            content: '';
+
+            position: absolute;
+
+            top: 2px;
+
+            left: -20px;
+
+            width: 20px;
+
+            height: 100%;
+
+            background: #111;
+
+            transform: rotateY(-90deg);
+
+            transform-origin: right;
+
+            border-left: 1px solid var(--accent-gold);
+
+        }
+
+        .book:hover {
+
+            transform: rotateY(0deg) scale(1.05);
+
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+
+        }
+
+        .book-title {
+
+            font-weight: 900;
+
+            font-size: 2rem;
+
+            line-height: 1;
+
+            margin-bottom: 10px;
+
+            color: #fff;
+
+            border-bottom: 2px solid var(--accent-gold);
+
+            padding-bottom: 10px;
+
+        }
+
+        .book-subtitle {
+
+            font-size: 0.8rem;
+
+            letter-spacing: 2px;
+
+            color: var(--accent-gold);
+
+        }
+
+        /* HERO TEXT */
+
+        .headline {
+
+            font-size: 3.5rem;
+
+            font-weight: 900;
+
+            line-height: 1.1;
+
+            margin-bottom: 1rem;
+
+        }
+
+        .sub-headline {
+
+            font-size: 1.2rem;
+
+            color: #ccc;
+
+            margin-bottom: 2rem;
+
+            font-weight: 400;
+
+        }
+
+        .price-tag {
+
+            font-size: 1.5rem;
+
+            margin-bottom: 2.5rem;
+
+            font-weight: 700;
+
+        }
+
+        .old-price {
+
+            text-decoration: line-through;
+
+            color: #666;
+
+            margin-right: 15px;
+
+            font-size: 1.2rem;
+
+        }
+
+        .new-price {
+
+            color: var(--accent-gold);
+
+            font-size: 2rem;
+
+        }
+
+        /* CTA BUTTON */
+
+        .cta-btn {
+
+            display: inline-block;
+
+            background-color: var(--accent-gold);
+
+            color: #000;
+
+            font-weight: 900;
+
+            font-size: 1.2rem;
+
+            padding: 18px 40px;
+
+            border-radius: 5px;
+
+            text-decoration: none;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+
+            transition: all 0.3s ease;
+
+            position: relative;
+
+            overflow: hidden;
+
+            animation: pulse-glow 2s infinite;
+
+        }
+
+        .cta-btn:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+
+            background-color: #fff;
+
+        }
+
+        .cta-btn:active {
+
+            transform: translateY(1px);
+
+        }
+
+        /* --- FEATURES SECTION --- */
+
+        .features {
+
+            padding: 5rem 2rem;
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+        }
+
+        .section-title {
+
+            text-align: center;
+
+            font-size: 2rem;
+
+            margin-bottom: 3rem;
+
+        }
+
+        .features-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 2rem;
+
+        }
+
+        .feature-card {
+
+            background: var(--card-bg);
+
+            border: 1px solid var(--glass-border);
+
+            padding: 2.5rem;
+
+            border-radius: 12px;
+
+            backdrop-filter: blur(10px);
+
+            -webkit-backdrop-filter: blur(10px);
+
+            transition: all 0.4s ease;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+        .feature-card:hover {
+
+            border-color: var(--accent-gold);
+
+            transform: translateY(-10px);
+
+            background: rgba(212, 175, 55, 0.05);
+
+        }
+
+        .icon-box {
+
+            font-size: 2.5rem;
+
+            margin-bottom: 1.5rem;
+
+            color: var(--accent-gold);
+
+        }
+
+        .feature-title {
+
+            font-size: 1.4rem;
+
+            font-weight: 700;
+
+            margin-bottom: 1rem;
+
+            color: #fff;
+
+        }
+
+        .feature-desc {
+
+            color: #aaa;
+
+            font-size: 0.95rem;
+
+        }
+
+        /* --- FOOTER --- */
+
+        footer {
+
+            text-align: center;
+
+            padding: 3rem 1rem;
+
+            color: #444;
+
+            font-size: 0.8rem;
+
+            border-top: 1px solid rgba(255,255,255,0.05);
+
+        }
+
+        /* --- ANIMATIONS --- */
+
+        @keyframes float {
+
+            0% { transform: rotateY(-25deg) rotateX(10deg) translateY(0px); }
+
+            50% { transform: rotateY(-25deg) rotateX(10deg) translateY(-20px); }
+
+            100% { transform: rotateY(-25deg) rotateX(10deg) translateY(0px); }
+
+        }
+
+        @keyframes pulse-glow {
+
+            0% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+
+            50% { box-shadow: 0 0 35px rgba(212, 175, 55, 0.7); }
+
+            100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+
+        }
+
+        @keyframes fadeInUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(30px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+
+        @media (max-width: 768px) {
+
+            .headline {
+
+                font-size: 2.5rem;
+
+            }
+
+            
+
+            .book-wrapper {
+
+                margin-top: 2rem;
+
+            }
+
+            .book {
+
+                width: 180px;
+
+                height: 260px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Ambient Light Background -->
+
+    <div class="ambient-light"></div>
+
+    <!-- Hero Section -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <!-- Animated 3D Book Representation -->
+
+            <div class="book-wrapper">
+
+                <div class="book">
+
+                    <div class="book-title">THE 10/10<br>BLUEPRINT</div>
+
+                    <div class="book-subtitle">AESTHETICS GUIDE</div>
+
+                    <div style="margin-top: auto; font-size: 2rem;">🗿</div>
+
+                </div>
+
+            </div>
+
+            <h1>Stop Existing.<br><span class="gold-text">Start Mogging.</span></h1>
+
+            <p class="sub-headline">The Ultimate 30-Day Looksmaxing Protocol designed to unlock your genetic potential.</p>
+
+            
+
+            <div class="price-tag">
+
+                <span class="old-price">₹999</span>
+
+                <span class="new-price">₹99 ONLY</span>
+
+            </div>
+
+            <a href="https://t.me/mikey0608" target="_blank" class="cta-btn">
+
+                GET ACCESS NOW ⚡
+
+            </a>
+
+            
+
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: #666;">Instant Access via Telegram</p>
+
+        </div>
+
+    </header>
+
+    <!-- Features Section -->
+
+    <section class="features">
+
+        <h2 class="section-title">WHAT'S <span class="gold-text">INSIDE</span></h2>
+
+        
+
+        <div class="features-grid">
+
+            <!-- Card 1 -->
+
+            <div class="feature-card">
+
+                <div class="icon-box">📐</div>
+
+                <h3 class="feature-title">Razor Sharp Jawline</h3>
+
+                <p class="feature-desc">Learn the mewing techniques and chewing protocols to carve out a jawline that commands respect instantly.</p>
+
+            </div>
+
+            <!-- Card 2 -->
+
+            <div class="feature-card">
+
+                <div class="icon-box">👁️</div>
+
+                <h3 class="feature-title">Hunter Eyes</h3>
+
+                <p class="feature-desc">Fix your orbital tilt and reduce upper eyelid exposure. Get that piercing gaze that draws people in.</p>
+
+            </div>
+
+            <!-- Card 3 -->
+
+            <div class="feature-card">
+
+                <div class="icon-box">👔</div>
+
+                <h3 class="feature-title">10/10 Style & Aura</h3>
+
+                <p class="feature-desc">It's not just about the face. Master the dark masculine aesthetic and build an aura that dominates the room.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>&copy; 2024 The 10/10 Blueprint. All Rights Reserved.</p>
+
+        <p style="color: #666; margin-top: 5px;">Mog or be mogged.</p>
+
+    </footer>
+
+</body>
+
+</html>
